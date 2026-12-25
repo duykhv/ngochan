@@ -17,6 +17,7 @@
     cham.forEach((li, j) => { li.classList.toggle('on', j === i); j === i ? lk[j].setAttribute('aria-current', 'true') : lk[j].removeAttribute('aria-current'); });
     $$('.dau-lk a').forEach(a => { const t = a.getAttribute('href').slice(1); a.classList.toggle('on', t === tep[i] || (t === 'bai-1' && i > 0 && i < 7)); });
     dat(i);
+    document.dispatchEvent(new CustomEvent('toi-ga', { detail: i }));
     if (cuon) { $('.o-ten', o[i]).focus({ preventScroll: true }); scrollTo({ top: $('.tuyen').getBoundingClientRect().top + scrollY - innerHeight * .46, behavior: giam ? 'auto' : 'smooth' }); }
   };
   const tep = lk.map(a => a.getAttribute('href').slice(1));

@@ -1,0 +1,49 @@
+/* hiệu ứng trang trí: nằm ở bìa và hai lề, không che chữ, tắt được */
+.bia h1 .kt{display:inline-block;animation:roi .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--n)*45ms)}
+.bia h1 .kt:hover{animation:nhay .5s ease;color:var(--do)}
+@keyframes roi{from{opacity:0;translate:0 -60px;rotate:-14deg}}
+@keyframes nhay{40%{translate:0 -16px;rotate:6deg}70%{translate:0 3px}}
+
+.chu-bay{position:absolute;z-index:5;pointer-events:none;font:400 clamp(1.1rem,2vw,1.9rem)/1 var(--dt);color:var(--m,var(--muc));-webkit-text-stroke:6px #fff;paint-order:stroke fill;white-space:nowrap;animation:bay 1.4s ease-out both}
+@keyframes bay{0%{opacity:0;scale:.4;translate:0 10px}20%{opacity:1;scale:1.15}100%{opacity:0;scale:1;translate:var(--dx,0) -70px;rotate:var(--r,0deg)}}
+.khoi{position:absolute;z-index:4;pointer-events:none;width:26px;height:26px;border:3px solid var(--muc);border-radius:50%;background:#fff;animation:khoi 1.1s ease-out both}
+@keyframes khoi{from{opacity:.9;scale:.3}to{opacity:0;scale:1.6;translate:-30px -55px}}
+.bao-ga{position:absolute;z-index:6;pointer-events:none;translate:-50% 0;background:#fff;border:3px solid var(--muc);border-radius:16px;padding:6px 14px;font-weight:800;text-align:center;line-height:1.3;white-space:nowrap;animation:bao 2.6s ease both}
+.bao-ga b{display:block;font:400 1rem/1.3 var(--dt);color:var(--do)}
+.bao-ga::after{content:"";position:absolute;left:50%;bottom:-9px;width:12px;height:12px;background:#fff;border:solid var(--muc);border-width:0 3px 3px 0;transform:translateX(-50%) rotate(45deg)}
+@keyframes bao{0%{opacity:0;scale:.6}10%{opacity:1;scale:1.06}16%,85%{opacity:1;scale:1}100%{opacity:0}}
+.tau-nhun{animation:nhun .7s ease-in-out infinite alternate}
+@keyframes nhun{to{transform:translateY(-4px)}}
+
+.may{position:absolute;pointer-events:none;width:var(--w);top:var(--t);left:0;animation:troi var(--s) linear infinite;animation-delay:var(--d)}
+@keyframes troi{from{translate:-200px 0}to{translate:100vw 0}}
+.canh-hoa{position:absolute;pointer-events:none;top:-20px;width:13px;height:11px;border-radius:100% 0 100% 0;background:#ff9cc0;border:1.5px solid var(--muc);animation:rung var(--s) linear infinite;animation-delay:var(--d)}
+@keyframes rung{from{translate:0 0;rotate:0deg}to{translate:-90px 460px;rotate:520deg}}
+
+.tuyen li.on i{animation:dap 1.1s ease-in-out infinite}
+@keyframes dap{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--m) 25%,transparent)}}
+
+/* tô bút dạ dưới đề mục */
+.but{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 62%,#ffe58a 62% 90%,transparent 90%) no-repeat;background-size:0 100%;transition:background-size .8s ease}
+.to>.but{background-size:100% 100%}
+
+/* nhân vật và chữ tượng thanh ở hai lề màn hình rộng */
+.o-ga{position:relative}
+.le{display:none;position:absolute;top:40px;bottom:40px;width:150px;pointer-events:none}
+.le.trai{right:100%}.le.phai{left:100%}
+.le>div{position:sticky;top:160px;display:grid;justify-items:center;gap:14px}
+.le.phai>div{top:320px}
+.le .nv{width:96px;height:auto;pointer-events:auto;cursor:pointer;animation:lac 2.6s ease-in-out infinite alternate}
+.le .nv:hover{animation:nhay .5s ease}
+@keyframes lac{from{rotate:-6deg;translate:0 0}to{rotate:6deg;translate:0 -10px}}
+.le span{writing-mode:vertical-rl;font:400 2rem/1 var(--dt);color:var(--m);-webkit-text-stroke:6px #fff;paint-order:stroke fill;filter:drop-shadow(3px 3px 0 #232a5c22);animation:lo 3.2s ease-in-out infinite alternate}
+@keyframes lo{to{translate:0 -14px}}
+@media (min-width:1260px){.le{display:block}}
+
+.nut-hu{position:fixed;right:14px;bottom:14px;z-index:30;background:#fff;border:2px solid var(--muc);border-radius:999px;padding:7px 16px;font-weight:800;font-size:.85rem}
+.tat-hu .may,.tat-hu .canh-hoa,.tat-hu .chu-bay,.tat-hu .khoi,.tat-hu .bao-ga,.tat-hu .le{display:none}
+.tat-hu *{animation:none!important}.tat-hu .but{background-size:100% 100%;transition:none}
+@media (max-width:760px){.nut-hu{right:8px;bottom:8px;padding:4px 11px;font-size:.74rem}}
+
+@media (prefers-reduced-motion:reduce){.may,.canh-hoa,.chu-bay,.khoi,.nut-hu{display:none}}
+@media print{.le,.nut-hu,.may,.canh-hoa{display:none}}
